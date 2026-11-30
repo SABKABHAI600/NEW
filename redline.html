@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b91c1c">
+    <meta name="description" content="MetroGo Delhi Metro Red Line route explorer">
+    <title>MetroGo | Red Line Explorer</title>
+
+    <!-- Tailwind CSS browser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero-pattern {
+            background-color: #7f1d1d;
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, .12), transparent 28%),
+                radial-gradient(circle at 10% 90%, rgba(255, 255, 255, .08), transparent 30%);
+        }
+
+        .station-dot {
+            position: relative;
+            z-index: 2;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            border: 4px solid #dc2626;
+            border-radius: 999px;
+            background: white;
+        }
+
+        .station-dot.interchange {
+            border-color: #b91c1c;
+            background: #fee2e2;
+            box-shadow: 0 0 0 4px #fecaca;
+        }
+
+        .station-line {
+            position: absolute;
+            top: 18px;
+            bottom: -18px;
+            left: 7px;
+            width: 4px;
+            background: #dc2626;
+        }
+
+        .station-item:last-child .station-line {
+            display: none;
+        }
+
+        .red-glow {
+            box-shadow: 0 12px 35px rgba(185, 28, 28, .12);
+        }
+
+        .station-card:hover {
+            transform: translateY(-3px);
+            border-color: #fca5a5;
+        }
+
+        .station-card {
+            transition: all .2s ease;
+        }
+
+        .route-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #dc2626 #fee2e2;
+        }
+
+        summary {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- TOP NOTICE -->
+    <div class="bg-red-950 px-4 py-2 text-center text-xs font-medium text-red-100">
+        MetroGo is an independent educational project — not an official DMRC service.
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+
+            <a href="#" class="flex items-center gap-3">
+                <div
+                    class="grid h-11 w-11 place-items-center rounded-xl bg-red-600 text-2xl font-black text-white shadow-lg">
+                    M
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight text-slate-900">
+                        Metro<span class="text-red-600">Go</span>
+                    </h1>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                        Delhi Metro Explorer
+                    </p>
+                </div>
+            </a>
+
+            <div class="hidden items-center gap-7 text-sm font-semibold md:flex">
+                <a href="#overview" class="hover:text-red-600">Overview</a>
+                <a href="#route" class="hover:text-red-600">Route Map</a>
+                <a href="#stations" class="hover:text-red-600">Stations</a>
+                <a href="#interchanges" class="hover:text-red-600">Interchanges</a>
+                <a href="#travel-info" class="hover:text-red-600">Travel Info</a>
+            </div>
+
+            <!-- Native HTML mobile menu: no custom JavaScript -->
+            <details class="relative md:hidden">
+                <summary class="list-none rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold">
+                    Menu ☰
+                </summary>
+                <div
+                    class="absolute right-0 top-12 z-50 w-52 rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
+                    <a href="#overview" class="block rounded-lg px-3 py-2 hover:bg-red-50">Overview</a>
+                    <a href="#route" class="block rounded-lg px-3 py-2 hover:bg-red-50">Route Map</a>
+                    <a href="#stations" class="block rounded-lg px-3 py-2 hover:bg-red-50">Stations</a>
+                    <a href="#interchanges" class="block rounded-lg px-3 py-2 hover:bg-red-50">Interchanges</a>
+                    <a href="#travel-info" class="block rounded-lg px-3 py-2 hover:bg-red-50">Travel Info</a>
+                </div>
+            </details>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero-pattern overflow-hidden text-white">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:py-24">
+
+                <div>
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest">
+                        <span class="h-2 w-2 rounded-full bg-red-300"></span>
+                        Delhi Metro · Line 1
+                    </span>
+
+                    <h2 class="mt-7 text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+                        The <span class="text-red-300">Red</span><br>
+                        Line.
+                    </h2>
+
+                    <p class="mt-6 max-w-xl text-lg leading-8 text-red-100">
+                        Explore the corridor connecting Rithala in North-West Delhi
+                        to Shaheed Sthal in Ghaziabad.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#route"
+                            class="rounded-xl bg-white px-6 py-3 font-bold text-red-700 shadow-lg hover:bg-red-50">
+                            Explore route ↓
+                        </a>
+
+                        <a href="https://new.delhimetrorail.com/en/network_map" target="_blank" rel="noopener"
+                            class="rounded-xl border border-white/40 px-6 py-3 font-bold text-white hover:bg-white/10">
+                            Official network map ↗
+                        </a>
+                    </div>
+
+                    <p class="mt-8 text-xs text-red-200">
+                        Independent student project · Information should be checked with DMRC before travel.
+                    </p>
+                </div>
+
+                <!-- HERO ROUTE CARD -->
+                <div class="relative">
+                    <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-red-400/20 blur-3xl"></div>
+
+                    <div
+                        class="relative rounded-3xl border border-white/20 bg-white p-6 text-slate-800 shadow-2xl sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-red-600">Line 1</p>
+                                <h3 class="mt-1 text-2xl font-black">Red Line Route</h3>
+                            </div>
+                            <div class="rounded-xl bg-red-100 px-4 py-2 text-sm font-black text-red-700">
+                                RED
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="h-5 w-5 rounded-full border-4 border-red-600 bg-white"></div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400">START STATION</p>
+                                <h4 class="text-lg font-extrabold">Rithala</h4>
+                            </div>
+                        </div>
+
+                        <div class="ml-[9px] h-16 border-l-4 border-dashed border-red-500"></div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="h-5 w-5 rounded-full border-4 border-red-600 bg-red-100"></div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400">END STATION</p>
+                                <h4 class="text-lg font-extrabold">Shaheed Sthal</h4>
+                                <p class="text-xs text-slate-500">New Bus Adda</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 grid grid-cols-2 gap-3">
+                            <div class="rounded-xl bg-slate-50 p-4">
+                                <p class="text-xs text-slate-500">Total stations</p>
+                                <p class="mt-1 text-3xl font-black text-red-600">29</p>
+                            </div>
+                            <div class="rounded-xl bg-slate-50 p-4">
+                                <p class="text-xs text-slate-500">Corridor length</p>
+                                <p class="mt-1 text-3xl font-black text-red-600">34.55</p>
+                                <p class="text-xs text-slate-500">Kilometres</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="mx-auto max-w-7xl px-4 py-16">
+
+            <div class="mb-10">
+                <p class="text-xs font-black uppercase tracking-[.2em] text-red-600">Line overview</p>
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Red Line at a glance
+                </h2>
+                <p class="mt-3 max-w-2xl text-slate-500">
+                    A quick overview of the route, its stations and its major connections.
+                </p>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+                <article class="red-glow rounded-2xl border border-slate-200 bg-white p-6">
+                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-red-100 text-2xl">🚉</div>
+                    <p class="mt-5 text-sm font-medium text-slate-500">Total stations</p>
+                    <h3 class="mt-1 text-4xl font-black text-slate-900">29</h3>
+                    <p class="mt-2 text-xs text-slate-400">Operational station list</p>
+                </article>
+
+                <article class="red-glow rounded-2xl border border-slate-200 bg-white p-6">
+                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-red-100 text-2xl">📍</div>
+                    <p class="mt-5 text-sm font-medium text-slate-500">Route length</p>
+                    <h3 class="mt-1 text-4xl font-black text-slate-900">34.55</h3>
+                    <p class="mt-2 text-xs text-slate-400">Kilometres, approximately</p>
+                </article>
+
+                <article class="red-glow rounded-2xl border border-slate-200 bg-white p-6">
+                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-red-100 text-2xl">🔄</div>
+                    <p class="mt-5 text-sm font-medium text-slate-500">Key interchanges</p>
+                    <h3 class="mt-1 text-4xl font-black text-slate-900">4</h3>
+                    <p class="mt-2 text-xs text-slate-400">Highlighted in this route guide</p>
+                </article>
+
+                <article class="red-glow rounded-2xl border border-slate-200 bg-white p-6">
+                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-red-100 text-2xl">🧭</div>
+                    <p class="mt-5 text-sm font-medium text-slate-500">Line number</p>
+                    <h3 class="mt-1 text-4xl font-black text-red-600">01</h3>
+                    <p class="mt-2 text-xs text-slate-400">Delhi Metro Red Line</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ROUTE MAP -->
+        <section id="route" class="bg-white py-16">
+            <div class="mx-auto max-w-7xl px-4">
+
+                <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-[.2em] text-red-600">Visual route</p>
+                        <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                            Red Line route map
+                        </h2>
+                        <p class="mt-3 text-slate-500">
+                            Follow the stations from Rithala to Shaheed Sthal.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 text-xs font-bold">
+                        <span class="flex items-center gap-2 rounded-full bg-red-50 px-3 py-2 text-red-700">
+                            <span class="h-3 w-3 rounded-full border-2 border-red-600 bg-white"></span>
+                            Regular station
+                        </span>
+                        <span class="flex items-center gap-2 rounded-full bg-amber-50 px-3 py-2 text-amber-700">
+                            <span class="h-3 w-3 rounded-full border-2 border-amber-600 bg-amber-100"></span>
+                            Interchange
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid gap-8 lg:grid-cols-[1fr_300px]">
+
+                    <!-- STATION TRACK -->
+                    <div
+                        class="route-scroll overflow-x-auto rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+                        <div class="min-w-[300px]">
+
+                            <div class="mb-8 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-400">North-West
+                                        Delhi</p>
+                                    <h3 class="text-xl font-black">Rithala</h3>
+                                </div>
+                                <span
+                                    class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">START</span>
+                            </div>
+
+                            <div class="ml-2">
+
+                                <!-- Station 1 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-extrabold">01 · Rithala</p>
+                                        <p class="text-xs text-slate-500">Terminal station</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 2 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">02 · Rohini West</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 3 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">03 · Rohini East</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 4 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">04 · Pitampura</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 5 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">05 · Kohat Enclave</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 6 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot interchange"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-extrabold">06 · Netaji Subhash Place</p>
+                                        <span
+                                            class="mt-1 inline-block rounded-full bg-pink-100 px-2 py-1 text-[10px] font-bold text-pink-700">PINK
+                                            LINE INTERCHANGE</span>
+                                    </div>
+                                </div>
+
+                                <!-- Station 7 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">07 · Keshav Puram</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 8 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">08 · Kanhaiya Nagar</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 9 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot interchange"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-extrabold">09 · Inderlok</p>
+                                        <span
+                                            class="mt-1 inline-block rounded-full bg-green-100 px-2 py-1 text-[10px] font-bold text-green-700">GREEN
+                                            LINE INTERCHANGE</span>
+                                    </div>
+                                </div>
+
+                                <!-- Station 10 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">10 · Shastri Nagar</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 11 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">11 · Pratap Nagar</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 12 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">12 · Pul Bangash</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 13 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">13 · Tis Hazari</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 14 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot interchange"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-extrabold">14 · Kashmere Gate</p>
+                                        <span
+                                            class="mt-1 inline-block rounded-full bg-yellow-100 px-2 py-1 text-[10px] font-bold text-yellow-800">YELLOW
+                                            + VIOLET LINE INTERCHANGE</span>
+                                    </div>
+                                </div>
+
+                                <!-- Station 15 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">15 · Shastri Park</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 16 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">16 · Seelampur</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 17 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot interchange"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-extrabold">17 · Welcome</p>
+                                        <span
+                                            class="mt-1 inline-block rounded-full bg-pink-100 px-2 py-1 text-[10px] font-bold text-pink-700">PINK
+                                            LINE INTERCHANGE</span>
+                                    </div>
+                                </div>
+
+                                <!-- Station 18 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">18 · Shahdara</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 19 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">19 · Mansarovar Park</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 20 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">20 · Jhilmil</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 21 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">21 · Dilshad Garden</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 22 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">22 · Shaheed Nagar</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 23 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">23 · Raj Bagh</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 24 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">24 · Major Mohit Sharma</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 25 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">25 · Shyam Park</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 26 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">26 · Mohan Nagar</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 27 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">27 · Arthala</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 28 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                        <div class="station-line"></div>
+                                    </div>
+                                    <div class="-mt-1 pb-7">
+                                        <p class="font-bold">28 · Hindon River</p>
+                                    </div>
+                                </div>
+
+                                <!-- Station 29 -->
+                                <div class="station-item relative flex min-h-16 gap-5">
+                                    <div class="relative">
+                                        <div class="station-dot"></div>
+                                    </div>
+                                    <div class="-mt-1">
+                                        <p class="font-extrabold text-red-700">29 · Shaheed Sthal</p>
+                                        <p class="text-xs text-slate-500">New Bus Adda · Terminal station</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-8 flex items-center justify-between border-t border-slate-200 pt-6">
+                                <span class="text-xs font-bold text-slate-500">NORTH-WEST DELHI</span>
+                                <span class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">END</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ROUTE INFORMATION -->
+                    <aside class="space-y-5">
+
+                        <div class="rounded-2xl bg-red-600 p-6 text-white shadow-lg">
+                            <p class="text-xs font-bold uppercase tracking-widest text-red-100">Route direction</p>
+                            <h3 class="mt-3 text-2xl font-black">Rithala</h3>
+                            <p class="my-2 text-sm text-red-100">↓ 29 stations ↓</p>
+                            <h3 class="text-2xl font-black">Shaheed Sthal</h3>
+                            <p class="mt-4 text-xs text-red-100">Trains operate in both directions. Check the
+                                destination display before boarding.</p>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+                            <h3 class="text-lg font-black">Interchange stations</h3>
+                            <div class="mt-5 space-y-4">
+
+                                <div class="flex items-start gap-3">
+                                    <span class="h-3 w-3 rounded-full bg-pink-500 mt-1"></span>
+                                    <div>
+                                        <p class="font-bold">Netaji Subhash Place</p>
+                                        <p class="text-xs text-slate-500">Pink Line</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="h-3 w-3 rounded-full bg-green-600 mt-1"></span>
+                                    <div>
+                                        <p class="font-bold">Inderlok</p>
+                                        <p class="text-xs text-slate-500">Green Line</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="h-3 w-3 rounded-full bg-yellow-500 mt-1"></span>
+                                    <div>
+                                        <p class="font-bold">Kashmere Gate</p>
+                                        <p class="text-xs text-slate-500">Yellow and Violet Lines</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="h-3 w-3 rounded-full bg-pink-500 mt-1"></span>
+                                    <div>
+                                        <p class="font-bold">Welcome</p>
+                                        <p class="text-xs text-slate-500">Pink Line</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <a href="https://new.delhimetrorail.com/en/network_map" target="_blank" rel="noopener"
+                            class="block rounded-2xl border border-red-200 bg-red-50 p-5 hover:bg-red-100">
+                            <p class="text-xs font-bold uppercase tracking-widest text-red-600">Need the full map?</p>
+                            <p class="mt-2 font-black text-red-900">Open official DMRC network map ↗</p>
+                            <p class="mt-1 text-xs text-red-700">For the latest complete network diagram.</p>
+                        </a>
+
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATION DIRECTORY -->
+        <section id="stations" class="mx-auto max-w-7xl px-4 py-16">
+
+            <div class="mb-10">
+                <p class="text-xs font-black uppercase tracking-[.2em] text-red-600">Station directory</p>
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Explore all 29 stations
+                </h2>
+                <p class="mt-3 max-w-2xl text-slate-500">
+                    Station names are arranged in travel order from Rithala to Shaheed Sthal.
+                </p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">01</span>
+                    <h3 class="mt-2 text-lg font-black">Rithala</h3>
+                    <p class="mt-1 text-xs text-slate-500">Terminal · North-West Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">02</span>
+                    <h3 class="mt-2 text-lg font-black">Rohini West</h3>
+                    <p class="mt-1 text-xs text-slate-500">Rohini area</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">03</span>
+                    <h3 class="mt-2 text-lg font-black">Rohini East</h3>
+                    <p class="mt-1 text-xs text-slate-500">Rohini area</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">04</span>
+                    <h3 class="mt-2 text-lg font-black">Pitampura</h3>
+                    <p class="mt-1 text-xs text-slate-500">Pitampura area</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">05</span>
+                    <h3 class="mt-2 text-lg font-black">Kohat Enclave</h3>
+                    <p class="mt-1 text-xs text-slate-500">North-West Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-pink-200 bg-pink-50 p-5">
+                    <span class="text-xs font-bold text-pink-700">06 · INTERCHANGE</span>
+                    <h3 class="mt-2 text-lg font-black">Netaji Subhash Place</h3>
+                    <p class="mt-1 text-xs text-pink-700">Connects with Pink Line</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">07</span>
+                    <h3 class="mt-2 text-lg font-black">Keshav Puram</h3>
+                    <p class="mt-1 text-xs text-slate-500">North Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">08</span>
+                    <h3 class="mt-2 text-lg font-black">Kanhaiya Nagar</h3>
+                    <p class="mt-1 text-xs text-slate-500">North Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-green-200 bg-green-50 p-5">
+                    <span class="text-xs font-bold text-green-700">09 · INTERCHANGE</span>
+                    <h3 class="mt-2 text-lg font-black">Inderlok</h3>
+                    <p class="mt-1 text-xs text-green-700">Connects with Green Line</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">10</span>
+                    <h3 class="mt-2 text-lg font-black">Shastri Nagar</h3>
+                    <p class="mt-1 text-xs text-slate-500">North Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">11</span>
+                    <h3 class="mt-2 text-lg font-black">Pratap Nagar</h3>
+                    <p class="mt-1 text-xs text-slate-500">North Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">12</span>
+                    <h3 class="mt-2 text-lg font-black">Pul Bangash</h3>
+                    <p class="mt-1 text-xs text-slate-500">Central-North Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">13</span>
+                    <h3 class="mt-2 text-lg font-black">Tis Hazari</h3>
+                    <p class="mt-1 text-xs text-slate-500">Central Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                    <span class="text-xs font-bold text-amber-700">14 · INTERCHANGE</span>
+                    <h3 class="mt-2 text-lg font-black">Kashmere Gate</h3>
+                    <p class="mt-1 text-xs text-amber-700">Yellow + Violet Lines</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">15</span>
+                    <h3 class="mt-2 text-lg font-black">Shastri Park</h3>
+                    <p class="mt-1 text-xs text-slate-500">East Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">16</span>
+                    <h3 class="mt-2 text-lg font-black">Seelampur</h3>
+                    <p class="mt-1 text-xs text-slate-500">North-East Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-pink-200 bg-pink-50 p-5">
+                    <span class="text-xs font-bold text-pink-700">17 · INTERCHANGE</span>
+                    <h3 class="mt-2 text-lg font-black">Welcome</h3>
+                    <p class="mt-1 text-xs text-pink-700">Connects with Pink Line</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">18</span>
+                    <h3 class="mt-2 text-lg font-black">Shahdara</h3>
+                    <p class="mt-1 text-xs text-slate-500">East Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">19</span>
+                    <h3 class="mt-2 text-lg font-black">Mansarovar Park</h3>
+                    <p class="mt-1 text-xs text-slate-500">East Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">20</span>
+                    <h3 class="mt-2 text-lg font-black">Jhilmil</h3>
+                    <p class="mt-1 text-xs text-slate-500">East Delhi</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">21</span>
+                    <h3 class="mt-2 text-lg font-black">Dilshad Garden</h3>
+                    <p class="mt-1 text-xs text-slate-500">Delhi border area</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">22</span>
+                    <h3 class="mt-2 text-lg font-black">Shaheed Nagar</h3>
+                    <p class="mt-1 text-xs text-slate-500">Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">23</span>
+                    <h3 class="mt-2 text-lg font-black">Raj Bagh</h3>
+                    <p class="mt-1 text-xs text-slate-500">Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">24</span>
+                    <h3 class="mt-2 text-lg font-black">Major Mohit Sharma</h3>
+                    <p class="mt-1 text-xs text-slate-500">Rajendra Nagar, Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">25</span>
+                    <h3 class="mt-2 text-lg font-black">Shyam Park</h3>
+                    <p class="mt-1 text-xs text-slate-500">Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">26</span>
+                    <h3 class="mt-2 text-lg font-black">Mohan Nagar</h3>
+                    <p class="mt-1 text-xs text-slate-500">Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">27</span>
+                    <h3 class="mt-2 text-lg font-black">Arthala</h3>
+                    <p class="mt-1 text-xs text-slate-500">Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-xs font-bold text-red-600">28</span>
+                    <h3 class="mt-2 text-lg font-black">Hindon River</h3>
+                    <p class="mt-1 text-xs text-slate-500">Ghaziabad</p>
+                </article>
+
+                <article class="station-card rounded-2xl border border-red-200 bg-red-50 p-5">
+                    <span class="text-xs font-bold text-red-700">29 · TERMINAL</span>
+                    <h3 class="mt-2 text-lg font-black">Shaheed Sthal</h3>
+                    <p class="mt-1 text-xs text-red-700">New Bus Adda · Ghaziabad</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- INTERCHANGE SECTION -->
+        <section id="interchanges" class="bg-slate-900 py-16 text-white">
+            <div class="mx-auto max-w-7xl px-4">
+
+                <p class="text-xs font-black uppercase tracking-[.2em] text-red-400">Change your line</p>
+                <h2 class="mt-2 text-3xl font-black sm:text-4xl">Red Line interchange hubs</h2>
+                <p class="mt-3 max-w-2xl text-slate-400">
+                    These stations connect the Red Line with other Delhi Metro corridors.
+                </p>
+
+                <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                        <div class="text-3xl">🩷</div>
+                        <h3 class="mt-5 text-lg font-black">Netaji Subhash Place</h3>
+                        <p class="mt-2 text-sm text-slate-400">Red Line ↔ Pink Line</p>
+                        <span
+                            class="mt-5 inline-block rounded-full bg-pink-500/20 px-3 py-1 text-xs font-bold text-pink-300">PINK
+                            LINE</span>
+                    </article>
+
+                    <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                        <div class="text-3xl">🟢</div>
+                        <h3 class="mt-5 text-lg font-black">Inderlok</h3>
+                        <p class="mt-2 text-sm text-slate-400">Red Line ↔ Green Line</p>
+                        <span
+                            class="mt-5 inline-block rounded-full bg-green-500/20 px-3 py-1 text-xs font-bold text-green-300">GREEN
+                            LINE</span>
+                    </article>
+
+                    <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                        <div class="text-3xl">🟡</div>
+                        <h3 class="mt-5 text-lg font-black">Kashmere Gate</h3>
+                        <p class="mt-2 text-sm text-slate-400">Red ↔ Yellow ↔ Violet</p>
+                        <span
+                            class="mt-5 inline-block rounded-full bg-yellow-500/20 px-3 py-1 text-xs font-bold text-yellow-300">YELLOW
+                            + VIOLET</span>
+                    </article>
+
+                    <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                        <div class="text-3xl">🩷</div>
+                        <h3 class="mt-5 text-lg font-black">Welcome</h3>
+                        <p class="mt-2 text-sm text-slate-400">Red Line ↔ Pink Line</p>
+                        <span
+                            class="mt-5 inline-block rounded-full bg-pink-500/20 px-3 py-1 text-xs font-bold text-pink-300">PINK
+                            LINE</span>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAVEL INFORMATION -->
+        <section id="travel-info" class="mx-auto max-w-7xl px-4 py-16">
+
+            <div class="mb-10">
+                <p class="text-xs font-black uppercase tracking-[.2em] text-red-600">Useful information</p>
+                <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">Before you travel</h2>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-2">
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                    <h3 class="text-xl font-black">Travel checklist</h3>
+
+                    <div class="mt-6 space-y-5">
+
+                        <div class="flex gap-4">
+                            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-100">🎫</div>
+                            <div>
+                                <h4 class="font-bold">Keep your ticket or card ready</h4>
+                                <p class="mt-1 text-sm text-slate-500">Use an accepted travel medium and follow station
+                                    entry instructions.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-100">🚉</div>
+                            <div>
+                                <h4 class="font-bold">Check the train destination</h4>
+                                <p class="mt-1 text-sm text-slate-500">Confirm that the train is travelling towards your
+                                    intended terminal.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-100">🔄</div>
+                            <div>
+                                <h4 class="font-bold">Check interchange directions</h4>
+                                <p class="mt-1 text-sm text-slate-500">Follow the signs when changing to another metro
+                                    line.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-100">📢</div>
+                            <div>
+                                <h4 class="font-bold">Listen to announcements</h4>
+                                <p class="mt-1 text-sm text-slate-500">Pay attention to station announcements and
+                                    service updates.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                    <h3 class="text-xl font-black">Frequently asked questions</h3>
+
+                    <div class="mt-5 space-y-3">
+
+                        <details class="rounded-xl border border-slate-200 p-4">
+                            <summary class="font-bold">What are the Red Line terminal stations?</summary>
+                            <p class="mt-3 text-sm leading-6 text-slate-500">
+                                Rithala and Shaheed Sthal (New Bus Adda).
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl border border-slate-200 p-4">
+                            <summary class="font-bold">How many stations are on the Red Line?</summary>
+                            <p class="mt-3 text-sm leading-6 text-slate-500">
+                                The route is listed with 29 stations.
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl border border-slate-200 p-4">
+                            <summary class="font-bold">Can I change to the Yellow Line?</summary>
+                            <p class="mt-3 text-sm leading-6 text-slate-500">
+                                Yes. Kashmere Gate is the Red Line interchange with the Yellow Line.
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl border border-slate-200 p-4">
+                            <summary class="font-bold">Does MetroGo issue real tickets?</summary>
+                            <p class="mt-3 text-sm leading-6 text-slate-500">
+                                No. MetroGo is an educational website demo and does not sell or issue tickets.
+                            </p>
+                        </details>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- OFFICIAL LINK CTA -->
+        <section class="px-4 pb-16">
+            <div
+                class="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-red-700 px-6 py-12 text-center text-white sm:px-12">
+                <p class="text-xs font-bold uppercase tracking-[.2em] text-red-200">Travel information</p>
+                <h2 class="mt-3 text-3xl font-black sm:text-4xl">Need the latest metro network map?</h2>
+                <p class="mx-auto mt-4 max-w-2xl text-sm leading-6 text-red-100">
+                    Check the official DMRC network map for current corridors, station connections and updates.
+                </p>
+                <a href="https://new.delhimetrorail.com/en/network_map" target="_blank" rel="noopener"
+                    class="mt-7 inline-flex rounded-xl bg-white px-6 py-3 font-black text-red-700 hover:bg-red-50">
+                    Visit official DMRC map ↗
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3">
+
+            <div>
+                <h2 class="text-3xl font-black">Metro<span class="text-red-500">Go</span></h2>
+                <p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">
+                    A student-built Delhi Metro exploration project made with HTML and Tailwind CSS.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold">Explore</h3>
+                <div class="mt-4 space-y-3 text-sm text-slate-400">
+                    <a href="#overview" class="block hover:text-white">Overview</a>
+                    <a href="#route" class="block hover:text-white">Red Line route</a>
+                    <a href="#stations" class="block hover:text-white">Station directory</a>
+                    <a href="#interchanges" class="block hover:text-white">Interchanges</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold">Official resource</h3>
+                <a href="https://new.delhimetrorail.com/en/network_map" target="_blank" rel="noopener"
+                    class="mt-4 inline-block text-sm text-red-300 underline hover:text-white">
+                    DMRC Network Map ↗
+                </a>
+                <p class="mt-4 text-xs leading-5 text-slate-500">
+                    MetroGo is not affiliated with or endorsed by Delhi Metro Rail Corporation.
+                    Station information may change.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">
+            © 2026 MetroGo Student Project · Built for learning
+        </div>
+    </footer>
+
+</body>
+
+</html>

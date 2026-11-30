@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b72">
+  <meta name="description" content="MetroGo - a Delhi Metro journey planner and educational demo booking website.">
+  <title>MetroGo | Delhi Metro Journey Planner</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <div class="bg-[#123b72] text-white text-xs">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
+      <p>MetroGo <span class="text-blue-200">|</span> Independent educational demo project</p>
+      <p class="font-medium text-blue-100">Demo only · Not an official DMRC service</p>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+      <a href="#" class="flex items-center gap-2" aria-label="MetroGo home">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#123b72] text-xl text-white">M</span>
+        <span class="text-xl font-extrabold tracking-tight text-[#123b72]">Metro<span
+            class="text-red-600">Go</span></span>
+      </a>
+      <button id="menuBtn" class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold md:hidden"
+        aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+      <div id="navLinks"
+        class="hidden absolute left-0 right-0 top-full border-b bg-white p-4 shadow-lg md:static md:flex md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+        <a class="nav-link" href="#planner">Plan journey</a>
+        <a class="nav-link" href="#lines">Metro lines</a>
+        <a class="nav-link" href="#map">Network map</a>
+        <a class="nav-link" href="#help">Help</a>
+        <a href="#planner"
+          class="mt-3 inline-flex rounded-lg bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700 md:mt-0">Book
+          demo ticket</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-bg text-white bg-[#123b72]">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_.9fr] md:py-24">
+        <div>
+          <span
+            class="mb-5 inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-blue-100">YOUR
+            CITY. YOUR ROUTE. YOUR METRO.</span>
+          <h1 class="max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Move around
+            Delhi.<br><span class="text-red-300">The smarter way.</span></h1>
+          <p class="mt-5 max-w-xl text-base leading-7 text-blue-100 sm:text-lg">Plan a sample journey, explore metro
+            corridors and calculate an estimated demo fare — all in one place.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#planner"
+              class="rounded-lg bg-red-600 px-6 py-3 font-bold text-white shadow-lg shadow-red-950/20 hover:bg-red-700">Plan
+              your journey <span aria-hidden="true">→</span></a>
+            <a href="#map"
+              class="rounded-lg border border-white/40 px-6 py-3 font-bold text-white hover:bg-white/10">Explore network
+              map</a>
+          </div>
+          <p class="mt-7 text-xs text-blue-200">Independent student project. Not affiliated with or endorsed by DMRC.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-white/20 bg-white p-5 text-slate-800 shadow-2xl sm:p-7" id="planner">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-red-600">Journey planner</p>
+              <h2 class="mt-1 text-2xl font-extrabold text-[#123b72]">Where to?</h2>
+            </div>
+            <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#123b72]">DEMO</span>
+          </div>
+          <form id="journeyForm" class="space-y-4">
+            <label class="block">
+              <span class="mb-2 block text-sm font-bold">From station</span>
+              <select id="fromStation" required class="field">
+                <option value="">Choose starting station</option>
+                <option value="">delhi</option>
+              </select>
+            </label>
+            <div class="flex justify-center">
+              <button type="button" id="swapBtn"
+                class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-[#123b72] hover:bg-blue-50"
+                aria-label="Swap stations">⇅ Swap stations</button>
+            </div>
+            <label class="block">
+              <span class="mb-2 block text-sm font-bold">To station</span>
+              <select id="toStation" required class="field">
+                <option value="">Choose destination station</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-bold">Passengers</span>
+              <select id="passengers" class="field">
+                <option value="1">1 passenger</option>
+                <option value="2">2 passengers</option>
+                <option value="3">3 passengers</option>
+                <option value="4">4 passengers</option>
+                <option value="5">5 passengers</option>
+              </select>
+            </label>
+            <button class="w-full rounded-lg bg-[#123b72] px-5 py-3.5 font-bold text-white hover:bg-[#0b2d59]"
+              type="submit">Find route & estimate fare</button>
+          </form>
+          <div id="journeyResult" class="mt-5 hidden rounded-xl border border-blue-100 bg-blue-50 p-4"
+            aria-live="polite"></div>
+          <p class="mt-4 text-xs leading-5 text-slate-500">Fare and route shown here are illustrative only. Confirm real
+            routes and fares with official DMRC information.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="stat-card">
+          <p class="text-sm text-slate-500">Network coverage</p>
+          <p class="mt-2 text-3xl font-black text-[#123b72]">Delhi-NCR</p>
+          <p class="mt-1 text-xs text-slate-500">Multiple connected corridors</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-sm text-slate-500">Explore</p>
+          <p class="mt-2 text-3xl font-black text-[#123b72]">Metro lines</p>
+          <p class="mt-1 text-xs text-slate-500">Colour-coded corridor guide</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-sm text-slate-500">Project mode</p>
+          <p class="mt-2 text-3xl font-black text-red-600">Demo</p>
+          <p class="mt-1 text-xs text-slate-500">No real ticket is issued</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lines" class="bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="section-kicker">Explore the network</p>
+            <h2 class="section-title">Metro corridors</h2>
+            <p class="mt-2 max-w-2xl text-slate-500">A quick visual guide to major Delhi Metro corridors and connected
+              NCR services.</p>
+          </div>
+          <a class="font-bold text-[#123b72] hover:underline" href="https://new.delhimetrorail.com/en/network_map"
+            target="_blank" rel="noopener">Official network map ↗</a>
+        </div>
+        <div id="lineCards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+
+    <!-- METRO LINES SECTION -->
+    <section id="lines" class="bg-slate-100 py-16">
+
+      <div class="mx-auto max-w-7xl px-4">
+
+        <!-- HEADING -->
+        <div class="mb-10">
+          <p class="text-sm font-bold uppercase tracking-widest text-red-600">
+            Explore Network
+          </p>
+
+          <h2 class="mt-2 text-3xl font-black text-[#123b72]">
+            Delhi Metro Lines
+          </h2>
+
+          <p class="mt-3 text-slate-500">
+            Explore all major metro corridors with MetroGo.
+          </p>
+        </div>
+
+        <!-- FLEX CARDS -->
+        <div class="flex flex-wrap gap-6">
+
+          <!-- RED LINE -->
+          <div
+            class="flex flex-1 basis-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+
+            <div class="h-2 bg-red-600"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-red-600">Red Line</h3>
+                <span class="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-600">01</span>
+              </div>
+
+              <p class="mt-4 text-sm font-semibold text-slate-700">
+                Rithala
+              </p>
+
+              <div class="my-3 flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-red-600"></div>
+                <div class="h-1 flex-1 rounded-full bg-red-200"></div>
+                <div class="h-2 w-2 rounded-full bg-red-600"></div>
+              </div>
+
+              <p class="text-sm font-semibold text-slate-700">
+                Shaheed Sthal
+              </p>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Via Rohini West, Netaji Subhash Place and Kashmere Gate.
+              </p>
+
+              <a href="redline.html" target="_blank" rel="noopener"
+                class="mt-6 rounded-lg bg-red-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-red-700">
+                Explore Route →
+              </a>
+
+            </div>
+          </div>
+
+          <!-- YELLOW LINE -->
+          <div
+            class="flex flex-1 basis-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+
+            <div class="h-2 bg-yellow-400"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-yellow-600">Yellow Line</h3>
+                <span class="rounded-full bg-yellow-50 px-3 py-1 text-xs font-bold text-yellow-700">02</span>
+              </div>
+
+              <p class="mt-4 text-sm font-semibold text-slate-700">
+                Samaypur Badli
+              </p>
+
+              <div class="my-3 flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-yellow-500"></div>
+                <div class="h-1 flex-1 rounded-full bg-yellow-200"></div>
+                <div class="h-2 w-2 rounded-full bg-yellow-500"></div>
+              </div>
+
+              <p class="text-sm font-semibold text-slate-700">
+                Millennium City Centre
+              </p>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Via Kashmere Gate, New Delhi and Rajiv Chowk.
+              </p>
+
+              <a href="yellowline.html" target="_blank" rel="noopener"
+                class="mt-6 rounded-lg bg-yellow-500 px-4 py-3 text-center text-sm font-bold text-white hover:bg-yellow-600">
+                Explore Route →
+              </a>
+
+            </div>
+          </div>
+
+          <!-- BLUE LINE -->
+          <div
+            class="flex flex-1 basis-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+
+            <div class="h-2 bg-blue-600"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-blue-600">Blue Line</h3>
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">03</span>
+              </div>
+
+              <p class="mt-4 text-sm font-semibold text-slate-700">
+                Dwarka Sector 21
+              </p>
+
+              <div class="my-3 flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-blue-600"></div>
+                <div class="h-1 flex-1 rounded-full bg-blue-200"></div>
+                <div class="h-2 w-2 rounded-full bg-blue-600"></div>
+              </div>
+
+              <p class="text-sm font-semibold text-slate-700">
+                Noida Electronic City / Vaishali
+              </p>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Via Rajouri Garden, Rajiv Chowk and Yamuna Bank.
+              </p>
+
+              <a href="blueline.html" target="_blank" rel="noopener"
+                class="mt-6 rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-blue-700">
+                Explore Route →
+              </a>
+
+            </div>
+          </div>
+
+          <!-- GREEN LINE -->
+          <div
+            class="flex flex-1 basis-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+
+            <div class="h-2 bg-green-600"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-green-600">Green Line</h3>
+                <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-600">04</span>
+              </div>
+
+              <p class="mt-4 text-sm font-semibold text-slate-700">
+                Inderlok
+              </p>
+
+              <div class="my-3 flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-green-600"></div>
+                <div class="h-1 flex-1 rounded-full bg-green-200"></div>
+                <div class="h-2 w-2 rounded-full bg-green-600"></div>
+              </div>
+
+              <p class="text-sm font-semibold text-slate-700">
+                Brigadier Hoshiar Singh
+              </p>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Via Ashok Park Main, Punjabi Bagh West and Mundka.
+              </p>
+
+              <a href="https://delhimetrorail.com/" target="_blank" rel="noopener"
+                class="mt-6 rounded-lg bg-green-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-green-700">
+                Explore Route →
+              </a>
+
+            </div>
+          </div>
+
+          <!-- VIOLET LINE -->
+          <div
+            class="flex flex-1 basis-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+
+            <div class="h-2 bg-violet-600"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-violet-600">Violet Line</h3>
+                <span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-600">05</span>
+              </div>
+
+              <p class="mt-4 text-sm font-semibold text-slate-700">
+                Kashmere Gate
+              </p>
+
+              <div class="my-3 flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-violet-600"></div>
+                <div class="h-1 flex-1 rounded-full bg-violet-200"></div>
+                <div class="h-2 w-2 rounded-full bg-violet-600"></div>
+              </div>
+
+              <p class="text-sm font-semibold text-slate-700">
+                Raja Nahar Singh
+              </p>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Via Central Secretariat, Lajpat Nagar and Kalkaji Mandir.
+              </p>
+
+              <a href="https://delhimetrorail.com/" target="_blank" rel="noopener"
+                class="mt-6 rounded-lg bg-violet-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-violet-700">
+                Explore Route →
+              </a>
+
+            </div>
+          </div>
+
+          <!-- PINK LINE -->
+          <div
+            class="flex flex-1 basis-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+
+            <div class="h-2 bg-pink-500"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+
+              <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-pink-600">Pink Line</h3>
+                <span class="rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-pink-600">06</span>
+              </div>
+
+              <p class="mt-4 text-sm font-semibold text-slate-700">
+                Majlis Park
+              </p>
+
+              <div class="my-3 flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-pink-600"></div>
+                <div class="h-1 flex-1 rounded-full bg-pink-200"></div>
+                <div class="h-2 w-2 rounded-full bg-pink-600"></div>
+              </div>
+
+              <p class="text-sm font-semibold text-slate-700">
+                Shiv Vihar
+              </p>
+
+              <p class="mt-4 text-xs text-slate-500">
+                Via Netaji Subhash Place, Lajpat Nagar and Anand Vihar.
+              </p>
+
+              <a href="https://delhimetrorail.com/" target="_blank" rel="noopener"
+                class="mt-6 rounded-lg bg-pink-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-pink-700">
+                Explore Route →
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8">
+          <p class="section-kicker">Simple steps</p>
+          <h2 class="section-title">How MetroGo demo works</h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="step-card"><span class="step-number">01</span>
+            <h3>Choose stations</h3>
+            <p>Select a starting point and destination from the sample station list.</p>
+          </article>
+          <article class="step-card"><span class="step-number">02</span>
+            <h3>Review estimate</h3>
+            <p>See a sample journey summary and illustrative fare estimate.</p>
+          </article>
+          <article class="step-card"><span class="step-number">03</span>
+            <h3>Continue learning</h3>
+            <p>In later project levels, connect a database and add secure demo accounts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="help" class="bg-[#0b2d59] text-white">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2">
+      <div>
+        <div class="text-2xl font-black">Metro<span class="text-red-300">Go</span></div>
+        <p class="mt-3 max-w-md text-sm leading-6 text-blue-100">A learning project built with HTML, Tailwind CSS and
+          JavaScript. It does not sell tickets or represent an official metro service.</p>
+      </div>
+      <div class="md:text-right">
+        <p class="font-bold">Useful official resource</p><a
+          class="mt-2 inline-block text-sm text-blue-200 underline hover:text-white"
+          href="https://new.delhimetrorail.com/en/network_map" target="_blank" rel="noopener">DMRC Network Map</a>
+        <p class="mt-5 text-xs text-blue-200">© <span id="year"></span> MetroGo Student Project</p>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
