@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="description" content="MetroGo Delhi Metro Green Line route explorer">
+  <title>MetroGo | Green Line Explorer</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .hero-bg {
+      background: linear-gradient(120deg, #064e3b, #15803d, #22c55e);
+    }
+
+    .green-line { background: #16a34a; }
+
+    .station-dot {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      border: 4px solid #16a34a;
+      background: white;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .interchange-dot {
+      border-color: #15803d;
+      background: #dcfce7;
+      box-shadow: 0 0 0 4px #bbf7d0;
+    }
+
+    .station-track {
+      position: absolute;
+      left: 6px;
+      top: 17px;
+      bottom: -20px;
+      width: 5px;
+      background: #16a34a;
+    }
+
+    .station:last-child .station-track {
+      display: none;
+    }
+
+    .station-card {
+      transition: .2s ease;
+    }
+
+    .station-card:hover {
+      transform: translateY(-4px);
+      border-color: #16a34a;
+      box-shadow: 0 10px 25px #16a34a15;
+    }
+
+    .green-glow {
+      box-shadow: 0 12px 35px #16a34a15;
+    }
+
+    summary { cursor: pointer; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<!-- TOP BAR -->
+<div class="bg-green-950 px-4 py-2 text-center text-xs text-green-100">
+  MetroGo | Independent educational project · Not an official DMRC service
+</div>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+
+    <a href="#" class="flex items-center gap-3">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-green-500 text-2xl font-black text-white">
+        M
+      </div>
+
+      <div>
+        <h1 class="text-xl font-black">Metro<span class="text-green-600">Go</span></h1>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          Delhi Metro Explorer
+        </p>
+      </div>
+    </a>
+
+    <div class="hidden items-center gap-6 text-sm font-bold md:flex">
+      <a href="#overview" class="hover:text-green-600">Overview</a>
+      <a href="#route" class="hover:text-green-600">Route Map</a>
+      <a href="#stations" class="hover:text-green-600">Stations</a>
+      <a href="#interchanges" class="hover:text-green-600">Interchanges</a>
+      <a href="#help" class="hover:text-green-600">Help</a>
+    </div>
+
+    <details class="relative md:hidden">
+      <summary class="list-none rounded-lg border px-4 py-2 font-bold">
+        Menu ☰
+      </summary>
+
+      <div class="absolute right-0 top-12 z-50 w-48 rounded-xl bg-white p-3 shadow-xl">
+        <a href="#overview" class="block rounded-lg p-2 hover:bg-green-50">Overview</a>
+        <a href="#route" class="block rounded-lg p-2 hover:bg-green-50">Route Map</a>
+        <a href="#stations" class="block rounded-lg p-2 hover:bg-green-50">Stations</a>
+        <a href="#interchanges" class="block rounded-lg p-2 hover:bg-green-50">Interchanges</a>
+        <a href="#help" class="block rounded-lg p-2 hover:bg-green-50">Help</a>
+      </div>
+    </details>
+
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero-bg overflow-hidden text-white">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:py-24">
+
+    <div>
+      <span class="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold tracking-widest">
+        DELHI METRO · LINE 5
+      </span>
+
+      <h2 class="mt-7 text-5xl font-black leading-tight sm:text-7xl">
+        The <span class="text-green-300">Green</span><br>Line.
+      </h2>
+
+      <p class="mt-6 max-w-xl text-lg leading-8 text-green-100">
+        Connecting West Delhi, North-West Delhi and Bahadurgarh.
+        Explore the complete Green Line corridor with MetroGo.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#route"
+           class="rounded-xl bg-white px-6 py-3 font-bold text-green-800 hover:bg-green-100">
+          Explore Route ↓
+        </a>
+
+        <a href="https://new.delhimetrorail.com/en/network_map"
+           target="_blank" rel="noopener"
+           class="rounded-xl border border-white/40 px-6 py-3 font-bold hover:bg-white/10">
+          Official Map ↗
+        </a>
+      </div>
+
+      <p class="mt-7 text-xs text-green-200">
+        Educational demo · No real ticket booking
+      </p>
+    </div>
+
+    <!-- ROUTE PREVIEW -->
+    <div class="rounded-3xl border border-white/20 bg-white p-6 text-slate-800 shadow-2xl sm:p-8">
+
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-green-700">Line 05</p>
+          <h3 class="mt-1 text-2xl font-black">Green Line</h3>
+        </div>
+
+        <span class="rounded-lg bg-green-100 px-4 py-2 font-black text-green-800">
+          GREEN
+        </span>
+      </div>
+
+      <div class="mt-8 flex items-center gap-4">
+        <div class="h-5 w-5 rounded-full border-4 border-green-500"></div>
+        <div>
+          <p class="text-xs font-bold text-slate-400">MAIN ROUTE START</p>
+          <h4 class="text-xl font-black">Inderlok</h4>
+        </div>
+      </div>
+
+      <div class="ml-2 h-16 border-l-4 border-dashed border-green-500"></div>
+
+      <div class="flex items-center gap-4">
+        <div class="h-5 w-5 rounded-full border-4 border-green-500 bg-green-100"></div>
+        <div>
+          <p class="text-xs font-bold text-slate-400">MAIN ROUTE END</p>
+          <h4 class="text-xl font-black">Brigadier Hoshiar Singh</h4>
+          <p class="text-xs text-slate-500">Bahadurgarh, Haryana</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-green-50 p-4">
+          <p class="text-xs text-slate-500">Unique stations</p>
+          <p class="mt-1 text-3xl font-black text-green-700">24</p>
+        </div>
+
+        <div class="rounded-xl bg-green-50 p-4">
+          <p class="text-xs text-slate-500">Length</p>
+          <p class="mt-1 text-3xl font-black text-green-700">28.78</p>
+          <p class="text-xs text-slate-500">Kilometres approx.</p>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-xl bg-green-50 p-4">
+        <p class="text-xs font-bold text-green-800">ADDITIONAL BRANCH</p>
+        <p class="mt-1 font-black">Kirti Nagar → Ashok Park Main</p>
+        <p class="text-xs text-slate-500">Connects with Blue Line</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" class="mx-auto max-w-7xl px-4 py-16">
+
+  <div class="mb-8">
+    <p class="text-xs font-black uppercase tracking-widest text-green-700">Overview</p>
+    <h2 class="mt-2 text-3xl font-black sm:text-4xl">Green Line at a glance</h2>
+    <p class="mt-3 text-slate-500">
+      Discover the important details of Delhi Metro Line 5.
+    </p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+    <article class="green-glow rounded-2xl border bg-white p-6">
+      <div class="text-3xl">🚉</div>
+      <p class="mt-4 text-sm text-slate-500">Total unique stations</p>
+      <h3 class="mt-1 text-4xl font-black">24</h3>
+    </article>
+
+    <article class="green-glow rounded-2xl border bg-white p-6">
+      <div class="text-3xl">📍</div>
+      <p class="mt-4 text-sm text-slate-500">Route length</p>
+      <h3 class="mt-1 text-4xl font-black">28.78</h3>
+      <p class="text-xs text-slate-400">Kilometres approx.</p>
+    </article>
+
+    <article class="green-glow rounded-2xl border bg-white p-6">
+      <div class="text-3xl">🔄</div>
+      <p class="mt-4 text-sm text-slate-500">Interchange stations</p>
+      <h3 class="mt-1 text-4xl font-black">3</h3>
+    </article>
+
+    <article class="green-glow rounded-2xl border bg-white p-6">
+      <div class="text-3xl">🧭</div>
+      <p class="mt-4 text-sm text-slate-500">Line number</p>
+      <h3 class="mt-1 text-4xl font-black text-green-600">05</h3>
+    </article>
+
+  </div>
+</section>
+
+<!-- ROUTE MAP -->
+<section id="route" class="bg-white py-16">
+  <div class="mx-auto max-w-7xl px-4">
+
+    <div class="mb-10">
+      <p class="text-xs font-black uppercase tracking-widest text-green-700">Visual route</p>
+      <h2 class="mt-2 text-3xl font-black sm:text-4xl">Green Line Route Map</h2>
+      <p class="mt-3 text-slate-500">
+        Explore the main corridor from Inderlok to Brigadier Hoshiar Singh
+        and the branch connecting Kirti Nagar.
+      </p>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-[1fr_300px]">
+
+      <!-- VERTICAL ROUTE -->
+      <div class="rounded-3xl border bg-slate-50 p-6 sm:p-8">
+
+        <!-- MAIN ROUTE -->
+        <div class="mb-8 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-400">MAIN ROUTE START</p>
+            <h3 class="text-xl font-black">Inderlok</h3>
+          </div>
+
+          <span class="rounded-full bg-green-500 px-3 py-1 text-xs font-black text-white">
+            START
+          </span>
+        </div>
+
+        <div class="ml-2">
+
+          <!-- 01 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative">
+              <div class="station-dot interchange-dot"></div>
+              <div class="station-track"></div>
+            </div>
+            <div class="-mt-1 pb-7">
+              <p class="font-black">01 · Inderlok</p>
+              <span class="text-[10px] font-bold text-red-700">RED LINE INTERCHANGE</span>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative">
+              <div class="station-dot interchange-dot"></div>
+              <div class="station-track"></div>
+            </div>
+            <div class="-mt-1 pb-7">
+              <p class="font-black">02 · Ashok Park Main</p>
+              <span class="text-[10px] font-bold text-blue-700">BRANCH JUNCTION</span>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">03 · Punjabi Bagh</p>
+          </div>
+
+          <!-- 04 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot interchange-dot"></div><div class="station-track"></div></div>
+            <div class="-mt-1 pb-7">
+              <p class="font-black">04 · Punjabi Bagh West</p>
+              <span class="text-[10px] font-bold text-pink-700">PINK LINE INTERCHANGE</span>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">05 · Shivaji Park</p>
+          </div>
+
+          <!-- 06 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">06 · Madipur</p>
+          </div>
+
+          <!-- 07 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">07 · Paschim Vihar East</p>
+          </div>
+
+          <!-- 08 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">08 · Paschim Vihar West</p>
+          </div>
+
+          <!-- 09 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">09 · Peeragarhi</p>
+          </div>
+
+          <!-- 10 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">10 · Udyog Nagar</p>
+          </div>
+
+          <!-- 11 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">11 · Maharaja Surajmal Stadium</p>
+          </div>
+
+          <!-- 12 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">12 · Nangloi</p>
+          </div>
+
+          <!-- 13 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">13 · Nangloi Railway Station</p>
+          </div>
+
+          <!-- 14 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">14 · Rajdhani Park</p>
+          </div>
+
+          <!-- 15 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">15 · Mundka</p>
+          </div>
+
+          <!-- 16 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">16 · Mundka Industrial Area</p>
+          </div>
+
+          <!-- 17 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">17 · Ghevra</p>
+          </div>
+
+          <!-- 18 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">18 · Tikri Kalan</p>
+          </div>
+
+          <!-- 19 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">19 · Tikri Border</p>
+          </div>
+
+          <!-- 20 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">20 · Pandit Shree Ram Sharma</p>
+          </div>
+
+          <!-- 21 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div><div class="station-track"></div></div>
+            <p class="-mt-1 pb-7 font-bold">21 · Bahadurgarh City</p>
+          </div>
+
+          <!-- 22 -->
+          <div class="station relative flex min-h-16 gap-5">
+            <div class="relative"><div class="station-dot"></div></div>
+            <div class="-mt-1">
+              <p class="font-black text-green-700">22 · Brigadier Hoshiar Singh</p>
+              <p class="text-xs text-slate-500">Terminal station · Bahadurgarh</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BRANCH ROUTE -->
+        <div class="mt-12 rounded-2xl border border-blue-200 bg-blue-50 p-6">
+
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-black uppercase tracking-widest text-blue-700">
+                Additional branch
+              </p>
+              <h3 class="mt-2 text-xl font-black text-slate-900">
+                Kirti Nagar Branch
+              </h3>
+            </div>
+            <span class="rounded-full bg-blue-600 px-3 py-1 text-xs font-black text-white">
+              BLUE LINK
+            </span>
+          </div>
+
+          <p class="mt-2 text-sm text-slate-600">
+            This branch joins the main Green Line at Ashok Park Main.
+          </p>
+
+          <div class="mt-6 space-y-5">
+
+            <div class="flex items-center gap-4">
+              <div class="h-4 w-4 rounded-full border-4 border-blue-600 bg-white"></div>
+              <div>
+                <p class="font-black">23 · Kirti Nagar</p>
+                <p class="text-xs font-bold text-blue-700">BLUE LINE INTERCHANGE</p>
+              </div>
+            </div>
+
+            <div class="ml-[6px] h-8 border-l-4 border-dashed border-green-500"></div>
+
+            <div class="flex items-center gap-4">
+              <div class="h-4 w-4 rounded-full border-4 border-green-600 bg-white"></div>
+              <div>
+                <p class="font-black">24 · Satguru Ram Singh Marg</p>
+                <p class="text-xs text-slate-500">Branch station</p>
+              </div>
+            </div>
+
+            <div class="ml-[6px] h-8 border-l-4 border-dashed border-green-500"></div>
+
+            <div class="flex items-center gap-4">
+              <div class="h-4 w-4 rounded-full border-4 border-green-600 bg-green-100"></div>
+              <div>
+                <p class="font-black">Connects at Ashok Park Main</p>
+                <p class="text-xs text-green-700">Main route junction</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROUTE SIDEBAR -->
+      <aside class="space-y-5">
+
+        <div class="rounded-2xl bg-green-500 p-6 text-white">
+          <p class="text-xs font-black uppercase tracking-widest">Main route direction</p>
+          <h3 class="mt-4 text-xl font-black">Inderlok</h3>
+          <p class="my-3 text-sm font-bold">↓ 22 stops ↓</p>
+          <h3 class="text-xl font-black">Brigadier Hoshiar Singh</h3>
+          <p class="mt-1 text-sm">Bahadurgarh, Haryana</p>
+        </div>
+
+        <div class="rounded-2xl border bg-white p-6">
+          <h3 class="text-lg font-black">Interchange stations</h3>
+
+          <div class="mt-5 space-y-5 text-sm">
+
+            <div>
+              <b>Inderlok</b>
+              <p class="text-xs text-red-700">Red Line</p>
+            </div>
+
+            <div>
+              <b>Punjabi Bagh West</b>
+              <p class="text-xs text-pink-700">Pink Line</p>
+            </div>
+
+            <div>
+              <b>Kirti Nagar</b>
+              <p class="text-xs text-blue-700">Blue Line</p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="rounded-2xl border bg-white p-6">
+          <h3 class="text-lg font-black">Branch information</h3>
+          <div class="mt-4 space-y-3 text-sm">
+            <div>
+              <p class="font-bold">Kirti Nagar</p>
+              <p class="text-xs text-slate-500">Blue Line connection</p>
+            </div>
+            <div>
+              <p class="font-bold">Satguru Ram Singh Marg</p>
+              <p class="text-xs text-slate-500">Branch station</p>
+            </div>
+            <div>
+              <p class="font-bold">Ashok Park Main</p>
+              <p class="text-xs text-slate-500">Branch junction</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://new.delhimetrorail.com/en/network_map"
+           target="_blank" rel="noopener"
+           class="block rounded-2xl border border-green-200 bg-green-50 p-5 hover:bg-green-100">
+          <p class="text-xs font-black uppercase text-green-800">Official resource</p>
+          <p class="mt-2 font-black text-green-950">View full DMRC map ↗</p>
+          <p class="mt-1 text-xs text-green-800">Check the latest network information.</p>
+        </a>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATION DIRECTORY -->
+<section id="stations" class="mx-auto max-w-7xl px-4 py-16">
+
+  <div class="mb-10">
+    <p class="text-xs font-black uppercase tracking-widest text-green-700">Station directory</p>
+    <h2 class="mt-2 text-3xl font-black sm:text-4xl">Explore all 24 stations</h2>
+    <p class="mt-3 text-slate-500">
+      Main corridor and additional branch stations.
+    </p>
+  </div>
+
+  <h3 class="mb-5 text-xl font-black">Main route · Inderlok to Brigadier Hoshiar Singh</h3>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+    <article class="station-card rounded-2xl border border-red-200 bg-red-50 p-5">
+      <span class="text-xs font-black text-red-700">01 · INTERCHANGE</span>
+      <h3 class="mt-2 font-black">Inderlok</h3>
+      <p class="text-xs text-red-700">Red Line · Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border border-green-200 bg-green-50 p-5">
+      <span class="text-xs font-black text-green-700">02 · BRANCH JUNCTION</span>
+      <h3 class="mt-2 font-black">Ashok Park Main</h3>
+      <p class="text-xs text-green-700">Green Line branch connection</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">03</span>
+      <h3 class="mt-2 font-black">Punjabi Bagh</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border border-pink-200 bg-pink-50 p-5">
+      <span class="text-xs font-black text-pink-700">04 · INTERCHANGE</span>
+      <h3 class="mt-2 font-black">Punjabi Bagh West</h3>
+      <p class="text-xs text-pink-700">Pink Line</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">05</span>
+      <h3 class="mt-2 font-black">Shivaji Park</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">06</span>
+      <h3 class="mt-2 font-black">Madipur</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">07</span>
+      <h3 class="mt-2 font-black">Paschim Vihar East</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">08</span>
+      <h3 class="mt-2 font-black">Paschim Vihar West</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">09</span>
+      <h3 class="mt-2 font-black">Peeragarhi</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">10</span>
+      <h3 class="mt-2 font-black">Udyog Nagar</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">11</span>
+      <h3 class="mt-2 font-black">Maharaja Surajmal Stadium</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">12</span>
+      <h3 class="mt-2 font-black">Nangloi</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">13</span>
+      <h3 class="mt-2 font-black">Nangloi Railway Station</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">14</span>
+      <h3 class="mt-2 font-black">Rajdhani Park</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">15</span>
+      <h3 class="mt-2 font-black">Mundka</h3>
+      <p class="text-xs text-slate-500">West Delhi</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">16</span>
+      <h3 class="mt-2 font-black">Mundka Industrial Area</h3>
+      <p class="text-xs text-slate-500">Industrial area</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">17</span>
+      <h3 class="mt-2 font-black">Ghevra</h3>
+      <p class="text-xs text-slate-500">Delhi–Haryana corridor</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">18</span>
+      <h3 class="mt-2 font-black">Tikri Kalan</h3>
+      <p class="text-xs text-slate-500">Delhi–Haryana corridor</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">19</span>
+      <h3 class="mt-2 font-black">Tikri Border</h3>
+      <p class="text-xs text-slate-500">Delhi–Haryana border</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">20</span>
+      <h3 class="mt-2 font-black">Pandit Shree Ram Sharma</h3>
+      <p class="text-xs text-slate-500">Bahadurgarh</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">21</span>
+      <h3 class="mt-2 font-black">Bahadurgarh City</h3>
+      <p class="text-xs text-slate-500">Bahadurgarh, Haryana</p>
+    </article>
+
+    <article class="station-card rounded-2xl border border-green-300 bg-green-50 p-5">
+      <span class="text-xs font-black text-green-800">22 · TERMINAL</span>
+      <h3 class="mt-2 font-black">Brigadier Hoshiar Singh</h3>
+      <p class="text-xs text-green-800">Bahadurgarh, Haryana</p>
+    </article>
+
+  </div>
+
+  <!-- BRANCH STATIONS -->
+  <div class="mb-5 mt-12">
+    <h3 class="text-xl font-black">Kirti Nagar Branch</h3>
+    <p class="mt-2 text-sm text-slate-500">
+      Two additional stations connecting to the main corridor at Ashok Park Main.
+    </p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+    <article class="station-card rounded-2xl border border-blue-200 bg-blue-50 p-5">
+      <span class="text-xs font-black text-blue-700">23 · INTERCHANGE</span>
+      <h3 class="mt-2 font-black">Kirti Nagar</h3>
+      <p class="text-xs text-blue-700">Blue Line</p>
+    </article>
+
+    <article class="station-card rounded-2xl border bg-white p-5">
+      <span class="text-xs font-black text-green-700">24</span>
+      <h3 class="mt-2 font-black">Satguru Ram Singh Marg</h3>
+      <p class="text-xs text-slate-500">Green Line branch</p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- INTERCHANGE SECTION -->
+<section id="interchanges" class="bg-slate-950 py-16 text-white">
+
+  <div class="mx-auto max-w-7xl px-4">
+
+    <p class="text-xs font-black uppercase tracking-widest text-green-400">
+      Change your line
+    </p>
+
+    <h2 class="mt-2 text-3xl font-black sm:text-4xl">
+      Interchange connections
+    </h2>
+
+    <p class="mt-3 text-slate-400">
+      Connect Green Line with other Delhi Metro corridors.
+    </p>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="text-3xl">🔴</div>
+        <h3 class="mt-4 font-black">Inderlok</h3>
+        <p class="mt-2 text-sm text-slate-400">Green ↔ Red Line</p>
+      </article>
+
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="text-3xl">🩷</div>
+        <h3 class="mt-4 font-black">Punjabi Bagh West</h3>
+        <p class="mt-2 text-sm text-slate-400">Green ↔ Pink Line</p>
+      </article>
+
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="text-3xl">🔵</div>
+        <h3 class="mt-4 font-black">Kirti Nagar</h3>
+        <p class="mt-2 text-sm text-slate-400">Green ↔ Blue Line</p>
+      </article>
+
+    </div>
+
+    <!-- BRANCH CONNECTION -->
+    <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6">
+
+      <div class="text-3xl">🔀</div>
+      <h3 class="mt-4 text-xl font-black">Ashok Park Main</h3>
+
+      <p class="mt-2 text-sm leading-7 text-slate-400">
+        Ashok Park Main is the junction where the Kirti Nagar branch
+        connects with the main Green Line corridor towards Inderlok
+        and Brigadier Hoshiar Singh.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="help" class="mx-auto max-w-7xl px-4 py-16">
+
+  <div class="mb-8">
+    <p class="text-xs font-black uppercase tracking-widest text-green-700">
+      Help centre
+    </p>
+    <h2 class="mt-2 text-3xl font-black">
+      Frequently asked questions
+    </h2>
+  </div>
+
+  <div class="mx-auto max-w-3xl space-y-3">
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        What are the Green Line terminal stations?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        Inderlok and Brigadier Hoshiar Singh are the terminals of the
+        main corridor. Kirti Nagar is the terminal of the additional branch.
+      </p>
+    </details>
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        How many stations are on the Green Line?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        The Green Line has 24 unique stations, including the Kirti Nagar branch.
+      </p>
+    </details>
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        Can I change to the Red Line?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        Yes. Inderlok provides the Green and Red Line interchange.
+      </p>
+    </details>
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        Can I change to the Pink Line?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        Yes. Punjabi Bagh West provides a connection to the Pink Line.
+      </p>
+    </details>
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        Can I reach Kirti Nagar using the Green Line?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        Yes. The Green Line has a branch connecting Kirti Nagar,
+        Satguru Ram Singh Marg and Ashok Park Main.
+      </p>
+    </details>
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        Can I reach Bahadurgarh using the Green Line?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        Yes. The main corridor connects Delhi with Bahadurgarh,
+        Haryana, ending at Brigadier Hoshiar Singh.
+      </p>
+    </details>
+
+    <details class="rounded-xl border bg-white p-5">
+      <summary class="font-bold">
+        Does MetroGo provide real tickets?
+      </summary>
+      <p class="mt-3 text-sm leading-6 text-slate-500">
+        No. MetroGo is an educational project and does not issue
+        or sell metro tickets.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="px-4 pb-16">
+  <div class="mx-auto max-w-7xl rounded-3xl bg-green-500 px-6 py-12 text-center text-white sm:px-12">
+
+    <p class="text-xs font-black uppercase tracking-widest text-green-950">
+      MetroGo Explorer
+    </p>
+
+    <h2 class="mt-3 text-3xl font-black sm:text-4xl">
+      Explore Delhi Metro Network
+    </h2>
+
+    <p class="mx-auto mt-4 max-w-xl text-sm text-green-950">
+      Explore other corridors and discover more of Delhi NCR with MetroGo.
+    </p>
+
+    <a href="https://new.delhimetrorail.com/en/network_map"
+       target="_blank" rel="noopener"
+       class="mt-7 inline-block rounded-xl bg-slate-950 px-7 py-3 font-bold text-white hover:bg-slate-800">
+      View official network map ↗
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 text-white">
+
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
+
+    <div>
+      <h2 class="text-3xl font-black">
+        Metro<span class="text-green-400">Go</span>
+      </h2>
+
+      <p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">
+        A student-built Delhi Metro exploration website made with
+        HTML and Tailwind CSS.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-bold">Explore</h3>
+
+      <div class="mt-4 space-y-3 text-sm text-slate-400">
+        <a href="#overview" class="block hover:text-white">Overview</a>
+        <a href="#route" class="block hover:text-white">Route Map</a>
+        <a href="#stations" class="block hover:text-white">Stations</a>
+        <a href="#interchanges" class="block hover:text-white">Interchanges</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-bold">Official resource</h3>
+
+      <a href="https://new.delhimetrorail.com/en/network_map"
+         target="_blank" rel="noopener"
+         class="mt-4 inline-block text-sm text-green-400 underline">
+        DMRC Network Map ↗
+      </a>
+
+      <p class="mt-4 text-xs leading-5 text-slate-500">
+        MetroGo is an independent educational project and is not
+        affiliated with DMRC.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">
+    © 2026 MetroGo Student Project · Built with HTML + Tailwind CSS
+  </div>
+
+</footer>
+
+</body>
+</html>
