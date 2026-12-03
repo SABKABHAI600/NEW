@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d97706">
+    <meta name="description"
+        content="Explore the proposed Delhi Metro Golden Line route from Delhi Aerocity to Tughlakabad.">
+    <title>MetroGo | Golden Line Explorer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+            <a href="index.html" class="text-2xl font-black tracking-tight text-blue-900">
+                Metro<span class="text-amber-500">Go</span>
+            </a>
+
+            <div class="hidden items-center gap-8 text-sm font-semibold md:flex">
+                <a href="index.html" class="transition hover:text-amber-600">Home</a>
+                <a href="#route" class="transition hover:text-amber-600">Route</a>
+                <a href="#stations" class="transition hover:text-amber-600">Stations</a>
+                <a href="#about" class="transition hover:text-amber-600">About</a>
+            </div>
+
+            <a href="#stations"
+                class="rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-amber-600">
+                Explore Line
+            </a>
+        </nav>
+    </header>
+
+    <!-- DEMO NOTICE -->
+    <div class="bg-blue-950 px-4 py-3 text-center text-xs font-medium text-white sm:text-sm">
+        Independent Educational Demo Project · Not an Official DMRC Service
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-amber-500 via-amber-600 to-orange-700 text-white">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+
+            <div>
+                <span
+                    class="inline-block rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-widest">
+                    Delhi Metro · Phase IV
+                </span>
+
+                <h1 class="mt-6 text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+                    Golden <br> Line
+                </h1>
+
+                <p class="mt-5 max-w-xl text-lg leading-8 text-amber-50">
+                    Explore the proposed Golden Line corridor connecting
+                    Delhi Aerocity to Tughlakabad through South Delhi.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#stations"
+                        class="rounded-xl bg-white px-6 py-3 font-bold text-amber-700 shadow-lg transition hover:-translate-y-1">
+                        View Stations →
+                    </a>
+
+                    <a href="#route"
+                        class="rounded-xl border border-white/50 px-6 py-3 font-bold text-white transition hover:bg-white/15">
+                        Explore Route
+                    </a>
+                </div>
+
+                <p class="mt-6 text-sm font-semibold text-amber-100">
+                    <span class="mr-2 inline-block h-2 w-2 rounded-full bg-white"></span>
+                    Under Construction / Development · Not Operational
+                </p>
+            </div>
+
+            <div class="relative">
+                <div class="rounded-3xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-amber-100">LINE INFORMATION</span>
+                        <span class="rounded-full bg-white px-3 py-1 text-xs font-black text-amber-700">
+                            LINE 10
+                        </span>
+                    </div>
+
+                    <div class="mt-8 space-y-7">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-black text-amber-600">
+                                A
+                            </div>
+                            <div>
+                                <p class="text-xs text-amber-100">STARTING STATION</p>
+                                <h3 class="text-xl font-bold">Delhi Aerocity</h3>
+                            </div>
+                        </div>
+
+                        <div class="ml-6 h-12 border-l-2 border-dashed border-white/70"></div>
+
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-black text-amber-600">
+                                T
+                            </div>
+                            <div>
+                                <p class="text-xs text-amber-100">TERMINAL STATION</p>
+                                <h3 class="text-xl font-bold">Tughlakabad</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-2 gap-4 border-t border-white/20 pt-6">
+                        <div>
+                            <p class="text-3xl font-black">15</p>
+                            <p class="text-sm text-amber-100">Stations</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-black">23.62</p>
+                            <p class="text-sm text-amber-100">Kilometres approx.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="mx-auto -mt-8 max-w-7xl px-5">
+        <div class="grid grid-cols-2 gap-4 rounded-2xl bg-white p-6 shadow-xl md:grid-cols-4">
+
+            <div class="p-3 text-center">
+                <h2 class="text-3xl font-black text-amber-600">10</h2>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Line Number</p>
+            </div>
+
+            <div class="p-3 text-center">
+                <h2 class="text-3xl font-black text-amber-600">15</h2>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Total Stations</p>
+            </div>
+
+            <div class="p-3 text-center">
+                <h2 class="text-3xl font-black text-amber-600">23.62</h2>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Route Length (KM)</p>
+            </div>
+
+            <div class="p-3 text-center">
+                <h2 class="text-3xl font-black text-amber-600">IV</h2>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Phase</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ROUTE SECTION -->
+    <section id="route" class="mx-auto max-w-7xl px-5 py-20">
+
+        <div class="text-center">
+            <span class="text-sm font-bold uppercase tracking-widest text-amber-600">
+                Golden Line Route
+            </span>
+            <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+                Explore The Route
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl text-slate-500">
+                The proposed corridor connects Delhi Aerocity with Tughlakabad,
+                covering important areas of South Delhi.
+            </p>
+        </div>
+
+        <div class="mt-12 rounded-3xl bg-white p-6 shadow-lg sm:p-10">
+            <div class="flex flex-col items-center justify-between gap-5 sm:flex-row">
+
+                <div class="text-center sm:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Starting Point</span>
+                    <h3 class="mt-2 text-xl font-black text-slate-900">Delhi Aerocity</h3>
+                </div>
+
+                <div class="flex w-full flex-1 items-center px-5">
+                    <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
+                    <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+                </div>
+
+                <div class="text-center sm:text-right">
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Destination</span>
+                    <h3 class="mt-2 text-xl font-black text-slate-900">Tughlakabad</h3>
+                </div>
+
+            </div>
+
+            <div class="mt-8 rounded-xl bg-amber-50 p-5 text-center">
+                <p class="font-bold text-amber-800">15 Stations · Approximately 23.622 KM</p>
+                <p class="mt-1 text-sm text-amber-700">Proposed Golden Line · Phase IV</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- STATIONS SECTION -->
+    <section id="stations" class="bg-white py-20">
+
+        <div class="mx-auto max-w-7xl px-5">
+
+            <div class="text-center">
+                <span class="text-sm font-bold uppercase tracking-widest text-amber-600">
+                    Complete Station List
+                </span>
+
+                <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+                    Golden Line Stations
+                </h2>
+
+                <p class="mt-4 text-slate-500">
+                    Explore all 15 proposed stations from Aerocity to Tughlakabad.
+                </p>
+            </div>
+
+            <div class="mx-auto mt-12 max-w-3xl">
+
+                <div class="relative">
+
+                    <div class="absolute bottom-5 left-6 top-5 w-1 rounded-full bg-amber-300"></div>
+
+                    <div class="space-y-3">
+
+                        <!-- STATION 1 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-amber-100 bg-amber-50 p-4">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500 text-sm font-black text-white shadow">
+                                01
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Delhi Aerocity</h3>
+                                <p class="text-xs text-amber-700">Starting Station</p>
+                            </div>
+                        </div>
+
+                        <!-- STATION 2 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                02</div>
+                            <h3 class="font-bold text-slate-800">Mahipalpur</h3>
+                        </div>
+
+                        <!-- STATION 3 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                03</div>
+                            <h3 class="font-bold text-slate-800">Vasant Kunj</h3>
+                        </div>
+
+                        <!-- STATION 4 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                04</div>
+                            <h3 class="font-bold text-slate-800">Kishangarh Metro Station</h3>
+                        </div>
+
+                        <!-- STATION 5 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                05</div>
+                            <h3 class="font-bold text-slate-800">Chhatarpur</h3>
+                        </div>
+
+                        <!-- STATION 6 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                06</div>
+                            <h3 class="font-bold text-slate-800">Chhatarpur Mandir</h3>
+                        </div>
+
+                        <!-- STATION 7 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                07</div>
+                            <h3 class="font-bold text-slate-800">IGNOU</h3>
+                        </div>
+
+                        <!-- STATION 8 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                08</div>
+                            <h3 class="font-bold text-slate-800">Neb Sarai</h3>
+                        </div>
+
+                        <!-- STATION 9 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                09</div>
+                            <h3 class="font-bold text-slate-800">Saket G Block</h3>
+                        </div>
+
+                        <!-- STATION 10 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                10</div>
+                            <h3 class="font-bold text-slate-800">Ambedkar Nagar</h3>
+                        </div>
+
+                        <!-- STATION 11 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                11</div>
+                            <h3 class="font-bold text-slate-800">Khanpur</h3>
+                        </div>
+
+                        <!-- STATION 12 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                12</div>
+                            <h3 class="font-bold text-slate-800">Sangam Vihar - Tigri</h3>
+                        </div>
+
+                        <!-- STATION 13 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                13</div>
+                            <h3 class="font-bold text-slate-800">Anandmayee Marg Jn</h3>
+                        </div>
+
+                        <!-- STATION 14 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-slate-100 p-4 transition hover:bg-amber-50">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-400 bg-white text-sm font-bold text-amber-700">
+                                14</div>
+                            <h3 class="font-bold text-slate-800">Tughlakabad Rly Colony</h3>
+                        </div>
+
+                        <!-- STATION 15 -->
+                        <div
+                            class="relative flex items-center gap-5 rounded-xl border border-amber-100 bg-amber-50 p-4">
+                            <div
+                                class="z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500 text-sm font-black text-white shadow">
+                                15
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Tughlakabad Station</h3>
+                                <p class="text-xs text-amber-700">Terminal Station</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="mx-auto max-w-7xl px-5 py-20">
+
+        <div class="grid items-center gap-12 md:grid-cols-2">
+
+            <div>
+                <span class="text-sm font-bold uppercase tracking-widest text-amber-600">
+                    About Golden Line
+                </span>
+
+                <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+                    A New Metro Corridor for South Delhi
+                </h2>
+
+                <p class="mt-6 leading-8 text-slate-600">
+                    The Golden Line is a proposed Delhi Metro corridor under Phase IV.
+                    It is planned to connect Delhi Aerocity with Tughlakabad,
+                    improving metro connectivity across several areas of South Delhi.
+                </p>
+
+                <p class="mt-4 leading-8 text-slate-600">
+                    The corridor is planned with 15 stations and an approximate
+                    length of 23.622 kilometres.
+                </p>
+
+                <div class="mt-7">
+                    <span class="inline-block rounded-lg bg-amber-100 px-4 py-2 text-sm font-bold text-amber-800">
+                        Phase IV · Under Construction / Development
+                    </span>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-700 p-8 text-white shadow-xl sm:p-10">
+                <h3 class="text-2xl font-black">Golden Line Overview</h3>
+
+                <div class="mt-8 space-y-6">
+
+                    <div class="flex items-center justify-between border-b border-white/20 pb-4">
+                        <span class="text-amber-100">Line Number</span>
+                        <span class="font-bold">Line 10</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-white/20 pb-4">
+                        <span class="text-amber-100">Starting Point</span>
+                        <span class="font-bold">Delhi Aerocity</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-white/20 pb-4">
+                        <span class="text-amber-100">Ending Point</span>
+                        <span class="font-bold">Tughlakabad</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-white/20 pb-4">
+                        <span class="text-amber-100">Total Stations</span>
+                        <span class="font-bold">15</span>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-amber-100">Route Length</span>
+                        <span class="font-bold">23.622 KM</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-950 px-5 py-10 text-white">
+
+        <div
+            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+
+            <div>
+                <h2 class="text-2xl font-black">
+                    Metro<span class="text-amber-400">Go</span>
+                </h2>
+                <p class="mt-2 text-sm text-blue-200">
+                    Explore Delhi Metro Lines with MetroGo.
+                </p>
+            </div>
+
+            <div class="text-sm text-blue-200">
+                <p>Independent Educational Demo Project</p>
+                <p class="mt-2">Not affiliated with DMRC or any metro authority.</p>
+            </div>
+
+        </div>
+
+        <div class="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-6 text-center text-xs text-blue-300">
+            © 2026 MetroGo. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
